@@ -1,0 +1,7 @@
+{
+  "name": "xarajat",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
