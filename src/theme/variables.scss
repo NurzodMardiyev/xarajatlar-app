@@ -1,2 +1,17 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+:root {
+  /* Xarajat ilovasi rang palitrasi */
+  --xa-paper:      #f3ede1;
+  --xa-ink:        #2b2a26;
+  --xa-muted:      #8a8378;
+  --xa-accent:     #e07a5f;
+  --xa-accent-deep:#c75c43;
+  --xa-card:       #fbf8f1;
+  --xa-line:       #e3dacb;
+
+  /* Ionic ranglarini moslash */
+  --ion-background-color: #f3ede1;
+  --ion-text-color: #2b2a26;
+  --ion-color-primary: #e07a5f;
+  --ion-color-primary-shade: #c75c43;
+  --ion-color-primary-tint: #e58a72;
+}

@@ -1,0 +1,120 @@
+<ion-content class="xa-content">
+  <div class="xa-phone">
+
+    <!-- Sarlavha -->
+    <div class="xa-head">
+      <div class="xa-brand"><span class="xa-dot"></span> Xarajat</div>
+      <div class="xa-date">
+        {{ now.getDate() }} {{ months[now.getMonth()] }}<br />
+        {{ weekdays[now.getDay()] }}, {{ now.getFullYear() }}
+      </div>
+    </div>
+
+    <!-- Bugungi jami -->
+    <div class="xa-hero">
+      <div class="xa-hero-lbl">Bugun sarflandi</div>
+      <div class="xa-hero-amt">{{ fmt(todayTotal) }} <small>so‘m</small></div>
+      <div class="xa-hero-sub">
+        <span>Bu oy: <b>{{ fmt(monthTotal) }} so‘m</b></span>
+        <span>Yozuvlar: <b>{{ items.length }}</b></span>
+      </div>
+    </div>
+
+    <!-- Yangi xarajat -->
+    <div class="xa-card">
+      <div class="xa-card-t">Yangi xarajat</div>
+
+      <div class="xa-amt-wrap">
+        <input class="xa-amt-input" inputmode="numeric" placeholder="0"
+               [value]="amount" (input)="onAmount($event)"
+               (keyup.enter)="add()" />
+        <span class="xa-cur">so‘m</span>
+      </div>
+
+      <div class="xa-chips">
+        @for (c of categories; track c.key) {
+          <button class="xa-chip" [class.on]="cat === c.key"
+                  [style.background]="cat === c.key ? c.color : ''"
+                  (click)="cat = c.key">
+            <span>{{ c.icon }}</span>{{ c.label }}
+          </button>
+        }
+      </div>
+
+      <div class="xa-blabel">Budjet</div>
+      <div class="xa-chips">
+        @for (b of budgets; track b.id) {
+          <button class="xa-chip xa-bchip" [class.on]="budgetId === b.id"
+                  [style.background]="budgetId === b.id ? b.color : ''"
+                  (click)="budgetId = b.id">
+            <span class="xa-bdot" [style.background]="budgetId === b.id ? '#fff' : b.color"></span>{{ b.name }}
+          </button>
+        }
+      </div>
+
+      <input class="xa-note" placeholder="Izoh (ixtiyoriy) — masalan: tushlik"
+             [(ngModel)]="note" maxlength="60" (keyup.enter)="add()" />
+      <button class="xa-add" (click)="add()">+ Qo‘shish</button>
+    </div>
+
+    <!-- Oylik kategoriya taqsimoti -->
+    @if (monthByCat.length) {
+      <div class="xa-card">
+        <div class="xa-card-t">Bu oy — kategoriyalar bo‘yicha</div>
+        <div class="xa-bars">
+          @for (c of monthByCat; track c.key) {
+            <div class="xa-bar-row">
+              <div class="xa-bar-ic" [style.background]="c.color + '22'" [style.color]="c.color">{{ c.icon }}</div>
+              <div class="xa-bar-track">
+                <div class="xa-bar-fill" [style.width.%]="(c.total / monthTotal) * 100" [style.background]="c.color"></div>
+              </div>
+              <div class="xa-bar-val">{{ fmt(c.total) }}</div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Bo'sh holat -->
+    @if (!items.length) {
+      <div class="xa-empty">
+        <div class="xa-empty-em">🪙</div>
+        <p>Hali yozuvlar yo‘q.<br />Birinchi xarajatingizni yuqoridan qo‘shing.</p>
+      </div>
+    }
+
+    <!-- Tarix -->
+    @for (grp of groups; track grp.label) {
+      <div>
+        <div class="xa-day">
+          <span>{{ grp.label }}</span>
+          <span>{{ fmt(grp.sum) }} so‘m</span>
+        </div>
+        @for (x of grp.rows; track x.id) {
+          <div class="xa-item">
+            <div class="xa-item-ic" [style.background]="catMap[x.cat].color + '22'" [style.color]="catMap[x.cat].color">
+              {{ catMap[x.cat].icon }}
+            </div>
+            <div class="xa-item-mid">
+              <div class="xa-item-cat">{{ catMap[x.cat].label }}</div>
+              <div class="xa-item-sub">
+                @if (budgetMap[x.budgetId]) {
+                  <span class="xa-item-budget" [style.color]="budgetMap[x.budgetId].color"
+                        [style.background]="budgetMap[x.budgetId].color + '1f'">
+                    {{ budgetMap[x.budgetId].name }}
+                  </span>
+                }
+                @if (x.note) {
+                  <span class="xa-item-note">{{ x.note }}</span>
+                }
+              </div>
+            </div>
+            <div class="xa-item-amt">{{ fmt(x.amount) }}</div>
+            <button class="xa-del" (click)="remove(x.id)">×</button>
+          </div>
+        }
+      </div>
+    }
+
+  </div>
+</ion-content>

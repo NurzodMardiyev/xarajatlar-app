@@ -1,0 +1,58 @@
+<ion-content class="xa-content">
+  <div class="xa-phone">
+
+    <div class="xa-head">
+      <div class="xa-brand"><span class="xa-dot"></span> Budjetlar</div>
+    </div>
+
+    <!-- Yangi budjet -->
+    <div class="xa-card">
+      <div class="xa-card-t">Yangi budjet</div>
+      <input class="xa-note" placeholder="Nomi — masalan: Oila, Akamniki"
+             [(ngModel)]="name" maxlength="24" />
+      <div class="bd-amt-wrap">
+        <input class="bd-limit" inputmode="numeric" placeholder="Ajratilgan summa (ixtiyoriy)"
+               [value]="limit" (input)="onLimit($event)" />
+        <span class="xa-cur">so‘m</span>
+      </div>
+      <div class="bd-hint">Summa qo‘ymasangiz — faqat sarf kuzatiladi (qarz hisobi)</div>
+      <button class="xa-add" (click)="add()">+ Qo‘shish</button>
+    </div>
+
+    <!-- Budjetlar ro'yxati -->
+    @for (b of summaries; track b.id) {
+      <div class="bd-card">
+        <div class="bd-top">
+          <div class="bd-name">
+            <span class="bd-dot" [style.background]="b.color"></span>{{ b.name }}
+          </div>
+          @if (b.id !== defaultId) {
+            <button class="bd-del" (click)="confirmRemove(b)">×</button>
+          }
+        </div>
+
+        @if (b.limit != null) {
+          <!-- Limitli budjet: sarf / ajratilgan -->
+          <div class="bd-amt">{{ fmt(b.spent) }} <small>/ {{ fmt(b.limit) }} so‘m</small></div>
+          <div class="bd-track">
+            <div class="bd-fill" [style.width.%]="progress(b)"
+                 [style.background]="(b.remaining != null && b.remaining < 0) ? '#c75c43' : b.color"></div>
+          </div>
+          <div class="bd-foot">
+            @if (b.remaining != null && b.remaining >= 0) {
+              <span>Qoldiq: <b>{{ fmt(b.remaining) }} so‘m</b></span>
+            } @else {
+              <span class="bd-over">Limitdan oshdi: <b>{{ fmt(-b.remaining!) }} so‘m</b></span>
+            }
+            <span class="bd-count">{{ b.count }} ta yozuv</span>
+          </div>
+        } @else {
+          <!-- Limitsiz: qarz/sarf hisobi -->
+          <div class="bd-amt">{{ fmt(b.spent) }} <small>so‘m sarflandi</small></div>
+          <div class="bd-foot"><span class="bd-count">{{ b.count }} ta yozuv</span></div>
+        }
+      </div>
+    }
+
+  </div>
+</ion-content>

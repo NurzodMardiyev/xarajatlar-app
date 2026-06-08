@@ -1,0 +1,72 @@
+<ion-content class="xa-content">
+  <div class="xa-phone">
+
+    <div class="xa-head">
+      <div class="xa-brand"><span class="xa-dot"></span> Statistika</div>
+    </div>
+
+    <!-- Taqqoslash kartalari -->
+    @for (c of cards; track c.title) {
+      <div class="st-card">
+        <div class="st-top">
+          <span class="st-title">{{ c.title }}</span>
+          <span class="st-trend" [class]="trendClass(c.stat.deltaPct)">
+            {{ trendArrow(c.stat.deltaPct) }} {{ c.stat.deltaPct > 0 ? '+' : '' }}{{ c.stat.deltaPct }}%
+          </span>
+        </div>
+        <div class="st-amt">{{ fmt(c.stat.current) }} <small>so‘m</small></div>
+        <div class="st-prev">
+          {{ c.prevLabel }}: <b>{{ fmt(c.stat.previous) }} so‘m</b>
+          <span class="st-count">· {{ c.stat.count }} ta yozuv</span>
+        </div>
+      </div>
+    }
+
+    <!-- So'nggi 7 kun grafigi -->
+    <div class="xa-card">
+      <div class="st-chart-head">
+        <span class="xa-card-t">So‘nggi 7 kun</span>
+        @if (selected !== null) {
+          <span class="st-sel">{{ chart[selected].label }}: <b>{{ fmt(chart[selected].total) }} so‘m</b></span>
+        }
+      </div>
+      <div class="st-chart">
+        @for (d of chart; track $index) {
+          <div class="st-bar-col" (click)="selected = $index">
+            <div class="st-bar-wrap">
+              @if (selected === $index) {
+                <div class="st-bar-pop">{{ fmt(d.total) }}</div>
+              }
+              <div class="st-bar" [class.active]="selected === $index" [style.height.%]="d.h"></div>
+            </div>
+            <div class="st-bar-lbl" [class.active]="selected === $index">{{ d.label }}</div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Kategoriyalar -->
+    @if (byCat.length) {
+      <div class="xa-card">
+        <div class="xa-card-t">Bu oy — kategoriyalar</div>
+        @for (c of byCat; track c.label) {
+          <div class="st-cat-row">
+            <div class="st-cat-ic" [style.background]="c.color + '22'" [style.color]="c.color">{{ c.icon }}</div>
+            <div class="st-cat-mid">
+              <div class="st-cat-top"><span>{{ c.label }}</span><b>{{ fmt(c.total) }} so‘m</b></div>
+              <div class="st-cat-track"><div class="st-cat-fill" [style.width.%]="c.pct" [style.background]="c.color"></div></div>
+            </div>
+            <div class="st-cat-pct">{{ c.pct }}%</div>
+          </div>
+        }
+      </div>
+    }
+
+    @if (!byCat.length && !chart.length) {
+      <div class="xa-empty">
+        <p>Statistika uchun ma’lumot yo‘q.</p>
+      </div>
+    }
+
+  </div>
+</ion-content>
